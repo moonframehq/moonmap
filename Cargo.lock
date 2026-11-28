@@ -5255,7 +5255,7 @@ dependencies = [
 
 [[package]]
 name = "moonmap-app"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "dispatch2",
@@ -5275,7 +5275,7 @@ dependencies = [
 
 [[package]]
 name = "moonmap-core"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "serde",
  "serde_json",
