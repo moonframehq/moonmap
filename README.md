@@ -124,15 +124,14 @@ the sheet has neither. Sections with nothing to show are left out.
 
 The sparkles under the map controls open a dialog: say what should change,
 optionally pick an element with Inspect, and a coding agent (Claude by default)
-changes the app's files. It asks before each change, and the window reloads
-with the result. Replies go under **Feedback & fixes**. It needs an agent with
-an ACP mode, or Node for `npx`.
+edits Moonmap's Luau files in a development checkout or your Moonmap
+configuration folder in a packaged app. It asks before each change. The
+development build validates edits with `just check`. The packaged app runs
+its own headless check. The window reloads with the result. Replies go under
+**Feedback & fixes**. It needs an agent with an ACP mode, or Node for `npx`.
 
 ## Limitations
 
-- Sparkles in a packaged app: outside a repository the agent works in
-  `~/.config/moonframe`, while Moonmap reads `~/.config/moonmap`. Use a debug
-  build from this repository until `cwd` in `providers/acp` covers it.
 - macOS gives a location only to an app bundle. `just run` and `just demo`
   run the debug build from `target/dev/Moonmap.app`. A bare `cargo run`
   shows a notice instead, and so does a terminal launch on first use: there
@@ -142,8 +141,9 @@ an ACP mode, or Node for `npx`.
 - A Mac locates itself by Wi-Fi, usually to within 20 to 60 m. Maps.app
   reads the same service, so it isn't more precise; it may only have had
   a fix longer.
-- The tiles are raster and `ui.map` draws them flat, so there is no 3D. Their
-  labels are part of the image, so they shrink between zoom levels.
+- Raster styles have labels baked into their tiles, so the labels shrink
+  between zoom levels. The five vector styles use Moonframe’s GPU renderer
+  and support tilting.
 - The **compass** button is not connected yet: it always shows north, and
   clicking it does not turn the map back.
 - **Look Around** shows 360° panoramas from Panoramax, or from Mapillary with

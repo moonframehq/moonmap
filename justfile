@@ -89,10 +89,6 @@ screenshot output="target/screenshots/moonmap.png" view="home":
 screenshots:
     #!/usr/bin/env bash
     set -euo pipefail
-    if ioreg -n Root -d1 -a | grep -A1 CGSSessionScreenIsLocked | grep -q true; then
-        echo "The screen is locked: GPUI draws only its first frame." >&2
-        exit 1
-    fi
     cargo build --locked -p moonmap-app --features capture
     export MOONFRAME_CAPTURE_DELAY=9000
     for pass in 1 2; do

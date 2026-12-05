@@ -77,7 +77,10 @@ fn run() -> Result<ExitCode> {
         .keep(["feedback"])
         .embedded_app::<AppFiles>();
     if cfg!(debug_assertions) {
-        app = app.app_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/app"));
+        app = app
+            .app_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/app"))
+            .agent_guide(include_str!("../../../AGENTS.md"))
+            .agent_check("just check");
     }
     let images = images(demo);
     // Offline checks never reach the web services.

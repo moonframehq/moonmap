@@ -97,7 +97,7 @@ def main():
         env["MOONFRAME_CAPTURE"] = str(output)
         # Long enough for the provider, the routing and the tiles to arrive.
         env.setdefault("MOONFRAME_CAPTURE_DELAY", "3000")
-        subprocess.run([binary, "--user", overlay], env=env, check=True, timeout=90)
+        subprocess.run([binary, "--background", "--user", overlay], env=env, check=True, timeout=90)
     if not output.is_file():
         raise RuntimeError("No capture produced; build with --features capture")
     print(f"GPUI capture: {output}")
